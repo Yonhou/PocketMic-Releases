@@ -64,7 +64,8 @@
     content: counter(s); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%;
     background: var(--accent); color: var(--accent-text); display: grid; place-items: center; font-weight: 700;
   }
-  ol.steps b { display: block; }
+  ol.steps b { margin: 0; }
+  html[lang="en"] ol.steps b[data-lang="en"], html[lang="zh-Hans"] ol.steps b[data-lang="zh"] { display: block; }
   ol.steps span { color: var(--muted); font-size: 15px; }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; }
