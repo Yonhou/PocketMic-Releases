@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketMic – Use your iPhone as a PC microphone and speaker</title>
+<meta name="description" content="PocketMic turns your iPhone into a wireless or USB microphone and speaker for your Mac or Windows PC.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --muted: #6e6e73; --line: #e2e2e7;
+    --accent: #0071e3; --accent-text: #fff; --ok: #1a8f3c; --soft: #eef4ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000; --card: #1c1c1e; --text: #f5f5f7; --muted: #98989d; --line: #2c2c2e;
+      --accent: #2997ff; --accent-text: #fff; --ok: #32d74b; --soft: #0a1a2e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.top { display: flex; justify-content: flex-end; padding-top: 16px; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); }
+  .lang button {
+    border: 0; background: none; color: var(--muted); padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+  .hero { text-align: center; padding: 36px 0 28px; }
+  .hero img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .hero h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 22px 0 10px; letter-spacing: -.02em; }
+  .hero p { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); max-width: 640px; margin: 0 auto; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); margin: 28px 0 8px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .card.recommended { border-color: var(--accent); box-shadow: 0 0 0 2px var(--soft); }
+  .card h2 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  .badge {
+    font-size: 12px; font-weight: 600; background: var(--accent); color: var(--accent-text);
+    padding: 2px 9px; border-radius: 999px;
+  }
+  .card .meta { color: var(--muted); font-size: 14px; margin: 0; }
+  .card ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .spacer { flex: 1; }
+  .btn {
+    display: inline-block; text-align: center; text-decoration: none; font-weight: 600;
+    background: var(--accent); color: var(--accent-text); padding: 11px 18px; border-radius: 12px; margin-top: 10px;
+  }
+  .btn[aria-disabled="true"] { background: var(--line); color: var(--muted); pointer-events: none; }
+  .hash { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); word-break: break-all; }
+  section { margin: 44px 0; }
+  section h2 { font-size: 28px; margin: 0 0 16px; letter-spacing: -.01em; }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.steps li {
+    counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 18px 16px 62px; position: relative;
+  }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-text); display: grid; place-items: center; font-weight: 700;
+  }
+  ol.steps b { display: block; }
+  ol.steps span { color: var(--muted); font-size: 15px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 24px 0 40px; text-align: center; }
+  footer a { color: var(--accent); text-decoration: none; }
+  [data-lang] { display: none; }
+  html[lang="en"] [data-lang="en"], html[lang="zh-Hans"] [data-lang="zh"] { display: revert; }
+  html[lang="en"] span[data-lang="en"], html[lang="zh-Hans"] span[data-lang="zh"] { display: inline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">English</button>
+      <button type="button" data-set="zh-Hans" aria-pressed="false">简体中文</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <img src="icon.png" alt="PocketMic icon">
+    <h1>PocketMic</h1>
+    <p data-lang="en">Turn your iPhone into a microphone and speaker for your Mac or Windows PC — over Wi-Fi or a USB cable. No account, no cloud.</p>
+    <p data-lang="zh">把 iPhone 变成 Mac 或 Windows 电脑的麦克风和扬声器，支持 Wi-Fi 和 USB 数据线连接。无需账号，不经过云端。</p>
+  </div>
+
+  <div class="grid" id="downloads">
+    <article class="card" id="card-ios" data-os="ios">
+      <h2>iPhone <span class="badge" id="badge-ios" hidden></span></h2>
+      <p class="meta" data-lang="en">iOS 16 or later. Install this on your phone first.</p>
+      <p class="meta" data-lang="zh">需要 iOS 16 或更高版本。请先在手机上安装。</p>
+      <ul>
+        <li data-lang="en">Allow Microphone and Local Network access</li>
+        <li data-lang="zh">允许麦克风和本地网络权限</li>
+      </ul>
+      <div class="spacer"></div>
+      <a class="btn" id="btn-ios" href="#" aria-disabled="true">
+        <span data-lang="en">Coming soon to the App Store</span><span data-lang="zh">即将登陆 App Store</span>
+      </a>
+    </article>
+
+    <article class="card" id="card-windows" data-os="windows">
+      <h2>Windows <span class="badge" id="badge-windows" hidden></span></h2>
+      <p class="meta" id="meta-windows" data-lang="en">Windows 10 or 11, 64-bit. Portable — no installer needed.</p>
+      <p class="meta" data-lang="zh">Windows 10 / 11（64 位）。绿色便携版，无需安装程序。</p>
+      <ul>
+        <li data-lang="en">Unzip and run PocketMicWindows.exe</li>
+        <li data-lang="zh">解压后运行 PocketMicWindows.exe</li>
+        <li data-lang="en">One-click setup for the virtual sound card and Apple USB driver</li>
+        <li data-lang="zh">应用内一键安装虚拟声卡和 Apple USB 驱动</li>
+      </ul>
+      <div class="spacer"></div>
+      <a class="btn" id="btn-windows" href="#" aria-disabled="true">
+        <span data-lang="en">Download for Windows</span><span data-lang="zh">下载 Windows 版</span>
+      </a>
+      <div class="hash" id="hash-windows"></div>
+    </article>
+
+    <article class="card" id="card-macos" data-os="macos">
+      <h2>Mac <span class="badge" id="badge-macos" hidden></span></h2>
+      <p class="meta" data-lang="en">macOS 13 Ventura or later. Lives in the menu bar.</p>
+      <p class="meta" data-lang="zh">需要 macOS 13 Ventura 或更高版本，常驻菜单栏。</p>
+      <ul>
+        <li data-lang="en">Includes the PocketMic virtual audio device</li>
+        <li data-lang="zh">内置 PocketMic 虚拟声卡</li>
+      </ul>
+      <div class="spacer"></div>
+      <a class="btn" id="btn-macos" href="#" aria-disabled="true">
+        <span data-lang="en">Download for Mac — coming soon</span><span data-lang="zh">下载 Mac 版（即将推出）</span>
+      </a>
+      <div class="hash" id="hash-macos"></div>
+    </article>
+  </div>
+  <p class="meta" style="text-align:center;color:var(--muted);font-size:14px">
+    <span data-lang="en">Latest version: <b id="version">—</b> · <a id="all-releases" href="#" style="color:var(--accent)">All releases</a></span>
+    <span data-lang="zh">最新版本：<b id="version-zh">—</b> · <a id="all-releases-zh" href="#" style="color:var(--accent)">所有版本</a></span>
+  </p>
+
+  <section>
+    <h2 data-lang="en">Get started in 4 steps</h2>
+    <h2 data-lang="zh">四步开始使用</h2>
+    <ol class="steps">
+      <li>
+        <b data-lang="en">Install PocketMic on your iPhone and computer</b><b data-lang="zh">在 iPhone 和电脑上安装 PocketMic</b>
+        <span data-lang="en">The computer app sets up a virtual sound card the first time you run it.</span>
+        <span data-lang="zh">电脑端首次运行时会引导你安装虚拟声卡。</span>
+      </li>
+      <li>
+        <b data-lang="en">Open PocketMic on your iPhone and tap the big button</b><b data-lang="zh">在 iPhone 上打开 PocketMic，点中间的大按钮</b>
+        <span data-lang="en">Use the same Wi-Fi network as your computer, or plug in a USB cable.</span>
+        <span data-lang="zh">让 iPhone 与电脑处于同一个 Wi-Fi，或用 USB 数据线连接。</span>
+      </li>
+      <li>
+        <b data-lang="en">Connect from your computer</b><b data-lang="zh">在电脑上点“连接”</b>
+        <span data-lang="en">The first time, confirm the 6-digit code shown on both devices. After that it reconnects automatically.</span>
+        <span data-lang="zh">首次连接需核对两端显示的 6 位验证码，之后会自动连接。</span>
+      </li>
+      <li>
+        <b data-lang="en">Choose “PocketMic” in your meeting app</b><b data-lang="zh">在会议软件中选择 “PocketMic”</b>
+        <span data-lang="en">Pick it as both the microphone and the speaker.</span>
+        <span data-lang="zh">麦克风和扬声器都选 PocketMic。</span>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 data-lang="en">FAQ</h2><h2 data-lang="zh">常见问题</h2>
+    <details>
+      <summary data-lang="en">Is my audio sent to the cloud?</summary><summary data-lang="zh">音频会上传到云端吗？</summary>
+      <p data-lang="en">No. Audio goes directly between your iPhone and your computer, encrypted with WebRTC (DTLS-SRTP) on the local network, or over the USB cable. There is no account and no server.</p>
+      <p data-lang="zh">不会。音频只在 iPhone 和电脑之间直接传输：局域网内使用 WebRTC（DTLS-SRTP）加密，或通过 USB 数据线，没有账号也没有服务器。</p>
+    </details>
+    <details>
+      <summary data-lang="en">The computer can’t find my iPhone</summary><summary data-lang="zh">电脑找不到我的 iPhone</summary>
+      <p data-lang="en">Make sure both are on the same Wi-Fi, Local Network access is allowed for PocketMic on the iPhone, and the router doesn’t isolate wireless clients (common on guest or campus networks). You can also connect with a USB cable.</p>
+      <p data-lang="zh">请确认两台设备在同一 Wi-Fi，iPhone 上已允许 PocketMic 访问本地网络，并且路由器没有开启客户端隔离（访客网络和校园网常见）。也可以改用 USB 数据线。</p>
+    </details>
+    <details>
+      <summary data-lang="en">Windows says the app is from an unknown publisher</summary><summary data-lang="zh">Windows 提示“未知发布者”</summary>
+      <p data-lang="en">The Windows build is not code-signed yet, so SmartScreen may warn you. Choose “More info” → “Run anyway”. You can verify the download against the SHA-256 shown under the button.</p>
+      <p data-lang="zh">当前 Windows 版尚未做代码签名，SmartScreen 可能会提示。点“更多信息”→“仍要运行”即可。你也可以用按钮下方显示的 SHA-256 校验下载文件。</p>
+    </details>
+    <details>
+      <summary data-lang="en">Do I need iTunes for USB on Windows?</summary><summary data-lang="zh">Windows 上用 USB 需要 iTunes 吗？</summary>
+      <p data-lang="en">You only need Apple’s Mobile Device Service. PocketMic can install it for you with one click, without installing iTunes.</p>
+      <p data-lang="zh">只需要 Apple 的 Mobile Device Service，PocketMic 可以一键为你安装，不需要安装 iTunes。</p>
+    </details>
+  </section>
+
+  <footer>
+    <div data-lang="en">PocketMic · Releases are published at <a id="repo-link" href="#">GitHub</a></div>
+    <div data-lang="zh">PocketMic · 发布页位于 <a id="repo-link-zh" href="#">GitHub</a></div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Edit these when the store listings go live.
+  var CONFIG = {
+    repo: "Yonhou/PocketMic-Releases",
+    iosUrl: "https://apps.apple.com/app/id6847695333",
+    iosLive: false
+  };
+
+  var repoUrl = "https://github.com/" + CONFIG.repo;
+  var releasesUrl = repoUrl + "/releases";
+  ["all-releases", "all-releases-zh"].forEach(function (id) { document.getElementById(id).href = releasesUrl; });
+  ["repo-link", "repo-link-zh"].forEach(function (id) { document.getElementById(id).href = repoUrl; });
+
+  var root = document.documentElement;
+  function setLang(lang) {
+    root.lang = lang;
+    document.title = lang === "zh-Hans"
+      ? "PocketMic – 把 iPhone 变成电脑的麦克风和扬声器"
+      : "PocketMic – Use your iPhone as a PC microphone and speaker";
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === lang));
+    });
+    try { localStorage.setItem("pm-lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.set); });
+  });
+  var saved; try { saved = localStorage.getItem("pm-lang"); } catch (e) {}
+  setLang(saved || (/^zh/i.test(navigator.language || "") ? "zh-Hans" : "en"));
+
+  // Highlight the card that matches the visitor's device.
+  var ua = navigator.userAgent, platform = navigator.platform || "";
+  var os = /iPhone|iPad|iPod/.test(ua) ? "ios"
+    : /Android/.test(ua) ? "android"
+    : /Win/.test(platform) ? "windows"
+    : /Mac/.test(platform) ? "macos" : "";
+  var current = document.getElementById("card-" + os);
+  if (current) {
+    current.classList.add("recommended");
+    var badge = document.getElementById("badge-" + os);
+    badge.hidden = false;
+    badge.textContent = root.lang === "zh-Hans" ? "适合你的设备" : "For your device";
+    document.getElementById("downloads").prepend(current);
+  }
+
+  var ios = document.getElementById("btn-ios");
+  if (CONFIG.iosLive) {
+    ios.href = CONFIG.iosUrl;
+    ios.removeAttribute("aria-disabled");
+    ios.innerHTML = '<span data-lang="en">Download on the App Store</span><span data-lang="zh">前往 App Store 下载</span>';
+  }
+
+  function enable(id, asset) {
+    var btn = document.getElementById("btn-" + id);
+    btn.href = asset.browser_download_url;
+    btn.removeAttribute("aria-disabled");
+    var size = (asset.size / 1048576).toFixed(0) + " MB";
+    btn.innerHTML = id === "windows"
+      ? '<span data-lang="en">Download for Windows (' + size + ')</span><span data-lang="zh">下载 Windows 版（' + size + '）</span>'
+      : '<span data-lang="en">Download for Mac (' + size + ')</span><span data-lang="zh">下载 Mac 版（' + size + '）</span>';
+    if (asset.digest && /^sha256:/.test(asset.digest)) {
+      document.getElementById("hash-" + id).textContent = "SHA-256: " + asset.digest.slice(7);
+    }
+  }
+
+  fetch("https://api.github.com/repos/" + CONFIG.repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rel) {
+      var v = (rel.tag_name || "").replace(/^v/, "");
+      if (v) { document.getElementById("version").textContent = v; document.getElementById("version-zh").textContent = v; }
+      (rel.assets || []).forEach(function (a) {
+        if (/windows.*\.(zip|exe|msi)$/i.test(a.name)) enable("windows", a);
+        else if (/(mac|macos).*\.(dmg|zip|pkg)$/i.test(a.name)) enable("macos", a);
+      });
+    })
+    .catch(function () {
+      // Rate-limited or offline: fall back to the releases page.
+      ["windows", "macos"].forEach(function (id) {
+        var b = document.getElementById("btn-" + id);
+        if (id === "windows") { b.href = releasesUrl; b.removeAttribute("aria-disabled"); }
+      });
+    });
+})();
+</script>
+</body>
+</html>
