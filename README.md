@@ -10,7 +10,7 @@ Use your iPhone as a microphone and speaker for your Mac or Windows PC, over Wi-
 |---|---|
 | iPhone (iOS 16+) | App Store (coming soon) |
 | Windows 10/11 (64-bit) | `PocketMic-Windows-x64.zip` from [Releases](https://github.com/Yonhou/PocketMic-Releases/releases/latest) |
-| macOS 13+ | Coming soon |
+| macOS 13+ (Apple silicon & Intel) | `PocketMic-macOS.zip` from [Releases](https://github.com/Yonhou/PocketMic-Releases/releases/latest) — notarized by Apple |
 
 ## Quick start
 
