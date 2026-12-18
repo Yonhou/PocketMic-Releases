@@ -276,10 +276,12 @@
       });
     })
     .catch(function () {
-      // Rate-limited or offline: fall back to the releases page.
-      ["windows", "macos"].forEach(function (id) {
+      // Rate-limited or offline: link straight to the latest release assets.
+      var files = { windows: "PocketMic-Windows-x64.zip", macos: "PocketMic-macOS.zip" };
+      Object.keys(files).forEach(function (id) {
         var b = document.getElementById("btn-" + id);
-        if (id === "windows") { b.href = releasesUrl; b.removeAttribute("aria-disabled"); }
+        b.href = releasesUrl + "/latest/download/" + files[id];
+        b.removeAttribute("aria-disabled");
       });
     });
 })();
