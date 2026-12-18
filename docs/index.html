@@ -52,6 +52,8 @@
     background: var(--accent); color: var(--accent-text); padding: 11px 18px; border-radius: 12px; margin-top: 10px;
   }
   .btn[aria-disabled="true"] { background: var(--line); color: var(--muted); pointer-events: none; }
+  .store-badge { align-self: flex-start; margin-top: 10px; line-height: 0; }
+  .store-badge img { display: block; height: 82px; width: auto; }
   .hash { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); word-break: break-all; }
   section { margin: 44px 0; }
   section h2 { font-size: 28px; margin: 0 0 16px; letter-spacing: -.01em; }
@@ -103,8 +105,11 @@
         <li data-lang="zh">允许麦克风和本地网络权限</li>
       </ul>
       <div class="spacer"></div>
-      <a class="btn" id="btn-ios" href="#" aria-disabled="true">
-        <span data-lang="en">Coming soon to the App Store</span><span data-lang="zh">即将登陆 App Store</span>
+      <a class="store-badge" data-lang="en" href="https://apps.apple.com/us/app/pocketmic-pc-mic-speaker/id6847695333?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6847695333">
+        <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1797465600" alt="Download on the App Store">
+      </a>
+      <a class="store-badge" data-lang="zh" href="https://apps.apple.com/us/app/pocketmic-pc-mic-speaker/id6847695333?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6847695333">
+        <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/zh-cn?releaseDate=1797465600" alt="在 App Store 下载">
       </a>
     </article>
 
@@ -206,11 +211,8 @@
 
 <script>
 (function () {
-  // Edit these when the store listings go live.
   var CONFIG = {
-    repo: "Yonhou/PocketMic-Releases",
-    iosUrl: "https://apps.apple.com/app/id6847695333",
-    iosLive: false
+    repo: "Yonhou/PocketMic-Releases"
   };
 
   var repoUrl = "https://github.com/" + CONFIG.repo;
@@ -248,13 +250,6 @@
     badge.hidden = false;
     badge.textContent = root.lang === "zh-Hans" ? "适合你的设备" : "For your device";
     document.getElementById("downloads").prepend(current);
-  }
-
-  var ios = document.getElementById("btn-ios");
-  if (CONFIG.iosLive) {
-    ios.href = CONFIG.iosUrl;
-    ios.removeAttribute("aria-disabled");
-    ios.innerHTML = '<span data-lang="en">Download on the App Store</span><span data-lang="zh">前往 App Store 下载</span>';
   }
 
   function enable(id, asset) {
