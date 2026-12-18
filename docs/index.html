@@ -52,9 +52,13 @@
     background: var(--accent); color: var(--accent-text); padding: 11px 18px; border-radius: 12px; margin-top: 10px;
   }
   .btn[aria-disabled="true"] { background: var(--line); color: var(--muted); pointer-events: none; }
+  .btn-os { display: flex; align-items: center; justify-content: center; gap: 12px; height: 82px; }
+  .btn-os svg { width: 36px; height: 36px; flex: none; }
+  .btn-os .lbl { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; text-align: left; }
+  .btn-os .lbl small { font-size: 13px; font-weight: 500; opacity: .85; }
   .store-badge { align-self: flex-start; margin-top: 10px; line-height: 0; }
   .store-badge img { display: block; height: 82px; width: auto; }
-  .hash { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); word-break: break-all; }
+  .hash { font: 11px/16px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); word-break: break-all; min-height: 32px; }
   section { margin: 44px 0; }
   section h2 { font-size: 28px; margin: 0 0 16px; letter-spacing: -.01em; }
   ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 14px; }
@@ -111,6 +115,7 @@
       <a class="store-badge" data-lang="zh" href="https://apps.apple.com/us/app/pocketmic-pc-mic-speaker/id6847695333?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6847695333">
         <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/zh-cn?releaseDate=1797465600" alt="在 App Store 下载">
       </a>
+      <div class="hash" aria-hidden="true"></div>
     </article>
 
     <article class="card" id="card-windows" data-os="windows">
@@ -124,8 +129,9 @@
         <li data-lang="zh">应用内一键安装虚拟声卡和 Apple USB 驱动</li>
       </ul>
       <div class="spacer"></div>
-      <a class="btn" id="btn-windows" href="#" aria-disabled="true">
-        <span data-lang="en">Download for Windows</span><span data-lang="zh">下载 Windows 版</span>
+      <a class="btn btn-os" id="btn-windows" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 0v11.408h11.408V0zm12.594 0v11.408H24V0zM0 12.594V24h11.408V12.594zm12.594 0V24H24V12.594z"/></svg>
+        <span class="lbl"><span data-lang="en">Download for Windows</span><span data-lang="zh">下载 Windows 版</span></span>
       </a>
       <div class="hash" id="hash-windows"></div>
     </article>
@@ -141,8 +147,9 @@
         <li data-lang="zh">内置 PocketMic 虚拟声卡</li>
       </ul>
       <div class="spacer"></div>
-      <a class="btn" id="btn-macos" href="#" aria-disabled="true">
-        <span data-lang="en">Download for Mac</span><span data-lang="zh">下载 Mac 版</span>
+      <a class="btn btn-os" id="btn-macos" href="#" aria-disabled="true">
+        <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><defs><clipPath id="finder-clip"><rect width="100" height="100" rx="9"/></clipPath><mask id="finder-face"><rect width="100" height="100" fill="#fff"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-width="4.8"><path d="M22.2 22.3V29.3M77 22.3V29.3"/><path d="M14 64.5Q49.5 96 85.5 64.5"/></g></mask></defs><g clip-path="url(#finder-clip)" mask="url(#finder-face)"><path opacity=".5" d="M0 0H51.7C45.4 15.8 41.1 32.7 41.1 51.7Q41.1 57.8 45 57.8H55Q56.5 57.8 56.5 59.5V75C57 85.4 58.7 93.9 61.2 100H0Z"/><path d="M51.7 0H100V100H61.2C58.7 93.9 57 85.4 56.5 75V59.5Q56.5 57.8 55 57.8H45Q41.1 57.8 41.1 51.7C41.1 32.7 45.4 15.8 51.7 0Z"/></g></svg>
+        <span class="lbl"><span data-lang="en">Download for Mac</span><span data-lang="zh">下载 Mac 版</span></span>
       </a>
       <div class="hash" id="hash-macos"></div>
     </article>
@@ -265,9 +272,9 @@
     btn.href = asset.browser_download_url;
     btn.removeAttribute("aria-disabled");
     var size = (asset.size / 1048576).toFixed(0) + " MB";
-    btn.innerHTML = id === "windows"
-      ? '<span data-lang="en">Download for Windows (' + size + ')</span><span data-lang="zh">下载 Windows 版（' + size + '）</span>'
-      : '<span data-lang="en">Download for Mac (' + size + ')</span><span data-lang="zh">下载 Mac 版（' + size + '）</span>';
+    btn.querySelector(".lbl").innerHTML = id === "windows"
+      ? '<span data-lang="en">Download for Windows</span><span data-lang="zh">下载 Windows 版</span><small>' + size + '</small>'
+      : '<span data-lang="en">Download for Mac</span><span data-lang="zh">下载 Mac 版</span><small>' + size + '</small>';
     if (asset.digest && /^sha256:/.test(asset.digest)) {
       document.getElementById("hash-" + id).textContent = "SHA-256: " + asset.digest.slice(7);
     }
